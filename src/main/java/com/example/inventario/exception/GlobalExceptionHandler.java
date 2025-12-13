@@ -1,45 +1,31 @@
 package com.example.inventario.exception;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.time.LocalDateTime;
-
-@ControllerAdvice
+@RestControllerAdvice
 public class GlobalExceptionHandler {
-
-    @ExceptionHandler(HttpException.class)
-    public ResponseEntity<ErrorResponse> handleHttpException(HttpException ex) {
-        ErrorResponse errorResponse = new ErrorResponse(
-                ex.getMessage(),
-                ex.getStatus().value(),
-                LocalDateTime.now()
-        );
-        return ResponseEntity.status(ex.getStatus()).body(errorResponse);
+    
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<String> handleProductNotFound(ProductNotFoundException ex) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND)
+                .body(ex.getMessage());
     }
-
-    public static class ErrorResponse {
-        private String message;
-        private int status;
-        private LocalDateTime timestamp;
-
-        public ErrorResponse(String message, int status, LocalDateTime timestamp) {
-            this.message = message;
-            this.status = status;
-            this.timestamp = timestamp;
-        }
-
-        public String getMessage() {
-            return message;
-        }
-
-        public int getStatus() {
-            return status;
-        }
-
-        public LocalDateTime getTimestamp() {
-            return timestamp;
-        }
+    
+    @ExceptionHandler(InvalidProductException.class)
+    public ResponseEntity<String> handleInvalidProduct(InvalidProductException ex) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(ex.getMessage());
+    }
+    
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<String> handleGenericException(Exception ex) {
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("Error interno del servidor: " + ex.getMessage());
     }
 }

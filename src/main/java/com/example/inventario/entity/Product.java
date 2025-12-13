@@ -1,27 +1,17 @@
 package com.example.inventario.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
-@Entity
 public class Product {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    private String nombre;
-    private Double precio;
-    private Integer cantidad;
+    private String name;
+    private Double price;
+    private Integer quantity;
 
     public Product() {}
 
-    public Product(String nombre, Double precio, Integer cantidad) {
-        this.nombre = nombre;
-        this.precio = precio;
-        this.cantidad = cantidad;
+    public Product(String name, Double price, Integer quantity) {
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
     }
 
     public Long getId() {
@@ -32,27 +22,31 @@ public class Product {
         this.id = id;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
+    }
+    
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public Double getPrice() {
+        return price;
     }
 
-    public Double getPrecio() {
-        return precio;
+    public void setPrice(Double price) {
+        this.price = price;
     }
 
-    public void setPrecio(Double precio) {
-        this.precio = precio;
+    public Integer getQuantity() {
+        return quantity;
+    }       
+    
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
     }
 
-    public Integer getCantidad() {
-        return cantidad;
-    }
-
-    public void setCantidad(Integer cantidad) {
-        this.cantidad = cantidad;
+    public String showInfo() {
+        return "Name: " + name + ", Price: " + price + ", Quantity: " + quantity;
     }
 }
